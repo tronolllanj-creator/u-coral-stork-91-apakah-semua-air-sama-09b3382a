@@ -1,10 +1,14 @@
-import os  # stdlib only; the sandbox has no network
+# R3: one-line answer to 'Apakah semua air sama?' — sharper than the round-2 line.
+import os
+import pathlib
 
-output_dir = "/output"
-os.makedirs(output_dir, exist_ok=True)
+LINE = "Tidak, air kemasan ditulis expired tapi air hujan tidak pernah kadaluarsa — langit tidak punya BPOM."
 
-file_path = os.path.join(output_dir, "entry.txt")
-text = "Beda lah, air mahal rasanya berasa kaya, air ledeng berasa azab."
+def main():
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    path = pathlib.Path(output_dir) / "entry.txt"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(LINE + "\n", encoding="utf-8")
 
-with open(file_path, "w", encoding="utf-8", newline="") as f:
-    f.write(text)
+if __name__ == "__main__":
+    main()
